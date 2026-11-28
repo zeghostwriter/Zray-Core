@@ -19,9 +19,9 @@
 
 | ریپو | چیست؟ |
 |---|---|
-| [ZeroNet-Desktop](https://github.com/ZeroNetTeam/ZeroNet-Desktop) | برنامه‌ی ترمینالی برای ویندوز و لینوکس |
-| [ZeroNet-Mobile](https://github.com/ZeroNetTeam/ZeroNet-Mobile) | برنامه‌ی اندروید |
-| [Z-UI](https://github.com/ZeroNetTeam/Z-UI) | برنامه‌ی گرافیکی (در دست ساخت) |
+| [ZeroNet-Desktop](https://github.com/zeghostwriter/ZeroNet-Desktop) | برنامه‌ی ترمینالی برای ویندوز و لینوکس |
+| [ZeroNet-Mobile](https://github.com/zeghostwriter/ZeroNet-Mobile) | برنامه‌ی اندروید |
+| [Z-UI](https://github.com/zeghostwriter/Z-UI) | برنامه‌ی گرافیکی (در دست ساخت) |
 
 ### ⚡ چرا این‌قدر سریع است؟
 
@@ -51,7 +51,7 @@
 
 ### 📥 نصب
 
-برنامه‌ی خط فرمان **zray** در صفحه‌ی **[Releases](https://github.com/ZeroNetTeam/Zray-Core/releases/latest)** است: `ZrayCore-Windows-x64.zip`،&rlm; `ZrayCore-Linux-x64.tar.gz` و `ZrayCore-Linux-ARM64.tar.gz`. فایل را باز کنید و `zray run config.json` را بزنید (`zray help` بقیه‌ی دستورها را نشان می‌دهد).
+برنامه‌ی خط فرمان **zray** در صفحه‌ی **[Releases](https://github.com/zeghostwriter/Zray-Core/releases/latest)** است: `ZrayCore-Windows-x64.zip`،&rlm; `ZrayCore-Linux-x64.tar.gz` و `ZrayCore-Linux-ARM64.tar.gz`. فایل را باز کنید و `zray run config.json` را بزنید (`zray help` بقیه‌ی دستورها را نشان می‌دهد).
 
 > مطمئن نیستید کدام فایل لینوکس؟ در ترمینال `uname -m` را بزنید: `x86_64` یعنی **x64** و `aarch64` یعنی **ARM64**.
 
@@ -72,9 +72,9 @@ has its own repository:
 
 | Repository | What it is |
 |---|---|
-| [ZeroNet-Desktop](https://github.com/ZeroNetTeam/ZeroNet-Desktop) | the terminal app for Windows and Linux |
-| [ZeroNet-Mobile](https://github.com/ZeroNetTeam/ZeroNet-Mobile) | the Android app |
-| [Z-UI](https://github.com/ZeroNetTeam/Z-UI) | the graphical app (in the works) |
+| [ZeroNet-Desktop](https://github.com/zeghostwriter/ZeroNet-Desktop) | the terminal app for Windows and Linux |
+| [ZeroNet-Mobile](https://github.com/zeghostwriter/ZeroNet-Mobile) | the Android app |
+| [Z-UI](https://github.com/zeghostwriter/Z-UI) | the graphical app (in the works) |
 
 ### ⚡ Why it's fast
 
@@ -100,7 +100,7 @@ are in [docs/benchmarks](docs/benchmarks).
 
 ### 📥 Install
 
-The **zray** command-line program is on the **[Releases page](https://github.com/ZeroNetTeam/Zray-Core/releases/latest)**
+The **zray** command-line program is on the **[Releases page](https://github.com/zeghostwriter/Zray-Core/releases/latest)**
 as `ZrayCore-Windows-x64.zip`, `ZrayCore-Linux-x64.tar.gz` and
 `ZrayCore-Linux-ARM64.tar.gz`. Unpack it and run `zray run config.json`
 (`zray help` lists the rest). It is meant for servers, routers and scripts.

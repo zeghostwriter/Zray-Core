@@ -32,6 +32,13 @@ zero-transport = { path = "../crates/zero-transport" }
 zero-tun = { path = "../crates/zero-tun" }
 
 [[bin]]
+name = "amnezia_decode"
+path = "fuzz_targets/amnezia_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "parse_config_array"
 path = "fuzz_targets/parse_config_array.rs"
 test = false

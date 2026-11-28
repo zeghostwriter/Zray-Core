@@ -148,4 +148,4 @@ jobs:
 
             **زری کور** همون موتور بدون اپه ، یه برنامه ی خط فرمان برای سرور و روتر و اسکریپت (`zray run config.json`) . اگه نمیدونی کدوم فایل لینوکس رو بگیری توی ترمینال `uname -m` رو بزن : `x86_64` یعنی **x64** و `aarch64` یعنی **ARM64** .
 
-            اپ ها : [ZeroNet-Desktop](https://github.com/ZeroNetTeam/ZeroNet-Desktop/releases/latest) و [ZeroNet-Mobile](https://github.com/ZeroNetTeam/ZeroNet-Mobile/releases/latest)
+            اپ ها : [ZeroNet-Desktop](https://github.com/zeghostwriter/ZeroNet-Desktop/releases/latest) و [ZeroNet-Mobile](https://github.com/zeghostwriter/ZeroNet-Mobile/releases/latest)

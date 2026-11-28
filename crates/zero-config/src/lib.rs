@@ -385,28 +385,41 @@ mod tests {
     /// nothing on the HTTP port.
     #[test]
     fn http_accounts_turn_password_auth_on() {
-        let inbound = |settings: serde_json::Value| {
+        let inbound = |listen: &str, settings: serde_json::Value| {
             let config = serde_json::json!({
-                "inbounds": [{"listen": "0.0.0.0", "port": 10809, "protocol": "http", "settings": settings}],
+                "inbounds": [{"listen": listen, "port": 10809, "protocol": "http", "settings": settings}],
                 "outbounds": [{"protocol": "freedom"}]
             });
             parse_config(&config).map(|(config, _)| config.inbounds[0].socks_auth.clone())
         };
-        let SocksAuth::Password(accounts) =
-            inbound(serde_json::json!({"accounts": [{"user": "zeronet", "pass": "pw"}]})).unwrap()
-        else {
+        let SocksAuth::Password(accounts) = inbound(
+            "127.0.0.1",
+            serde_json::json!({"accounts": [{"user": "zeronet", "pass": "pw"}]}),
+        )
+        .unwrap() else {
             panic!("an http inbound with accounts must require them")
         };
         assert_eq!(accounts[0].username.as_ref(), "zeronet");
         assert!(matches!(
-            inbound(serde_json::json!({})).unwrap(),
+            inbound("127.0.0.1", serde_json::json!({})).unwrap(),
             SocksAuth::None
         ));
         assert!(matches!(
-            inbound(serde_json::json!({"accounts": []})).unwrap(),
+            inbound("127.0.0.1", serde_json::json!({"accounts": []})).unwrap(),
             SocksAuth::None
         ));
-        assert!(inbound(serde_json::json!({"accounts": [{"pass": "pw"}]})).is_err());
+        assert!(inbound(
+            "127.0.0.1",
+            serde_json::json!({"accounts": [{"pass": "pw"}]})
+        )
+        .is_err());
+        // The same open config on a LAN address is refused unless the operator
+        // explicitly says the network is trusted.
+        assert!(inbound("0.0.0.0", serde_json::json!({})).is_err());
+        assert!(matches!(
+            inbound("0.0.0.0", serde_json::json!({"allowLanNoAuth": true})).unwrap(),
+            SocksAuth::None
+        ));
     }
 
     #[test]

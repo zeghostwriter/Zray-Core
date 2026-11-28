@@ -12,10 +12,19 @@
 //!   link, and the reason discovery is being run at all — the last good body
 //!   is used rather than nothing.
 //!
-//! Each source `id` owns two files in the cache directory: `<id>.txt` (the
-//! decoded body) and `<id>.meta` (JSON validators plus the URL they belong
-//! to). Both are replaced atomically, write-then-rename, so a process killed
-//! mid-write never leaves a torn body that parses as half a feed.
+//! Each source `id` owns files in the cache directory: `<id>.txt` (the decoded
+//! body) and `<id>.meta` (JSON validators plus the URL they belong to). A
+//! signed source also keeps `<id>.sig` (JSON: the serving URL and the Ed25519
+//! signature that was accepted for the body). All are replaced atomically,
+//! write-then-rename, so a process killed mid-write never leaves a torn body
+//! that parses as half a feed.
+//!
+//! The signature sidecar is what makes a cached body safe to serve without the
+//! network. A `304` or a fallback reuses the cached bytes, so those bytes are
+//! re-checked against the stored signature first: a body tampered with on disk
+//! (or left by an older, unsigned cache) does not verify, and the cache is
+//! refused rather than served. A build with no key, or a source with no
+//! signature, keeps the plain cache behaviour.
 
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -96,6 +105,19 @@ struct Meta {
     last_modified: Option<String>,
 }
 
+/// The signature sidecar stored beside a cached body for a signed source. It
+/// records the serving URL the signature belongs to and the accepted Ed25519
+/// signature as hex (`128` chars, no `ed25519:` prefix). Keeping the URL here
+/// ties the signature to the body fetched from that address, the same way
+/// [`Meta`] ties validators to theirs, so a signature is never reused for a
+/// body that came from somewhere else.
+#[derive(Debug, Default, Deserialize, Serialize)]
+struct SigMeta {
+    url: String,
+    #[serde(default)]
+    sig: String,
+}
+
 /// A file name derived from a source id that cannot escape the cache
 /// directory: ids come from a remote-updatable source list, so `../x` must not
 /// become a path.
@@ -120,6 +142,37 @@ fn paths(cache_dir: &Path, id: &str) -> (PathBuf, PathBuf) {
     )
 }
 
+/// Path of the signature sidecar for `id`, beside its `.txt`/`.meta`.
+fn sig_path(cache_dir: &Path, id: &str) -> PathBuf {
+    cache_dir.join(format!("{}.sig", cache_stem(id)))
+}
+
+/// Parse the 64-byte Ed25519 signature out of an `ed25519:<hex>` line. Only
+/// called on a line [`crate::sign::verify`] already accepted, so the shape is
+/// known good; `None` is a defensive fallback, never expected in practice.
+fn signature_bytes(line: &str) -> Option<[u8; 64]> {
+    let hex = line.trim().strip_prefix("ed25519:")?;
+    if hex.len() != 128 {
+        return None;
+    }
+    let mut out = [0u8; 64];
+    hex::decode_to_slice(hex, &mut out).ok()?;
+    Some(out)
+}
+
+/// The stored detached signature for a cached body as an `ed25519:<hex>` line,
+/// but only when the sidecar exists, is well formed, and belongs to
+/// `expected_url`. `None` means "no usable signature on disk", which a signed
+/// source treats as a reason to refuse the cache, not to trust it.
+fn cached_signature_line(cache_dir: Option<&Path>, id: &str, expected_url: &str) -> Option<String> {
+    let bytes = std::fs::read(sig_path(cache_dir?, id)).ok()?;
+    let meta: SigMeta = serde_json::from_slice(&bytes).ok()?;
+    if meta.sig.is_empty() || meta.url != expected_url {
+        return None;
+    }
+    Some(format!("ed25519:{}", meta.sig))
+}
+
 fn write_atomic(path: &Path, contents: &[u8]) -> std::io::Result<()> {
     let temporary = path.with_extension("tmp");
     std::fs::write(&temporary, contents)?;
@@ -129,7 +182,18 @@ fn write_atomic(path: &Path, contents: &[u8]) -> std::io::Result<()> {
 /// Fetch a detached signature (`<url>.sig`, an `ed25519:<hex>` line) and
 /// check it over `body` against the compiled-in key. A short body, fetched
 /// with no cache and no gzip.
-async fn verify_body(sig_urls: &[String], body: &[u8], timeout: Duration) -> Result<bool, String> {
+///
+/// Returns `Ok(Some(bytes))` with the 64 signature bytes that verified (the
+/// caller persists them so the cached body can be re-checked offline),
+/// `Ok(None)` when a signature was fetched but none matched, and `Err` when no
+/// signature could be fetched at all — so a caller never mistakes "could not
+/// check" for "passed". Signature URLs are tried in order and a failed one is
+/// skipped, so one dead host does not sink a body another host can vouch for.
+async fn verify_body(
+    sig_urls: &[String],
+    body: &[u8],
+    timeout: Duration,
+) -> Result<Option<[u8; 64]>, String> {
     let limits = FetchLimits {
         max_bytes: 4096,
         timeout,
@@ -152,16 +216,21 @@ async fn verify_body(sig_urls: &[String], body: &[u8], timeout: Duration) -> Res
                 // One signature that verifies is enough: the key is what
                 // makes it trustworthy, not the host that served it.
                 if crate::sign::verify(body, &line) {
-                    return Ok(true);
+                    // `verify` already parsed the line, so the bytes are there.
+                    if let Some(bytes) = signature_bytes(&line) {
+                        return Ok(Some(bytes));
+                    }
+                    last_error = format!("{sig_url}: verified signature could not be parsed");
+                } else {
+                    last_error = format!("{sig_url}: the signature does not match");
                 }
-                last_error = format!("{sig_url}: the signature does not match");
             }
             Ok(Fetched::NotModified) => last_error = "unexpected 304 without validators".into(),
             Err(error) => last_error = format!("{sig_url}: {error}"),
         }
     }
     if fetched_any {
-        Ok(false)
+        Ok(None)
     } else {
         Err(last_error)
     }
@@ -207,15 +276,24 @@ pub async fn fetch_feed(
     timeout: Duration,
 ) -> FeedResult {
     let files = cache_dir.map(|dir| paths(dir, &source.id));
-    let cached_body = files
+    // Keep the raw bytes, not just the lossy string: a cached body is
+    // re-verified against its stored signature, and that check must see the
+    // exact bytes on disk.
+    let cached_bytes: Option<Vec<u8>> = files
         .as_ref()
-        .and_then(|(body, _)| std::fs::read(body).ok())
-        .map(|bytes| String::from_utf8_lossy(&bytes).into_owned());
+        .and_then(|(body, _)| std::fs::read(body).ok());
+    let cached_body: Option<String> = cached_bytes
+        .as_ref()
+        .map(|bytes| String::from_utf8_lossy(bytes).into_owned());
     let stored = files.as_ref().and_then(|(_, meta)| {
         std::fs::read(meta)
             .ok()
             .and_then(|bytes| serde_json::from_slice::<Meta>(&bytes).ok())
     });
+    // A signed source with a key compiled in must re-check any cached body it
+    // serves without the network (a 304 or a fallback) against the signature
+    // stored beside it. Without a key or a signature the plain cache stands.
+    let verify_cache = source.sig_url.is_some() && crate::sign::key_configured();
 
     let mut last_error: Option<String> = None;
     for url in std::iter::once(source.url.as_str()).chain(source.mirrors.iter().map(String::as_str))
@@ -246,12 +324,27 @@ pub async fn fetch_feed(
         match fetched {
             Ok(Fetched::NotModified) => match &cached_body {
                 Some(body) => {
+                    // The origin says the cached body is current, but a 304
+                    // carries no body to trust: re-check the bytes on disk
+                    // against the stored signature first. A body tampered with
+                    // locally, or a cache from before signatures existed, does
+                    // not verify and is refused rather than served.
+                    if verify_cache {
+                        let bytes = cached_bytes.as_deref().unwrap_or_default();
+                        let verified = cached_signature_line(cache_dir, &source.id, url)
+                            .is_some_and(|line| crate::sign::verify(bytes, &line));
+                        if !verified {
+                            tracing::warn!(id = %source.id, %url, "cached body failed signature verification on 304; refusing the cache");
+                            last_error = Some("cached body failed signature verification".into());
+                            continue;
+                        }
+                    }
                     return FeedResult {
                         status: FeedStatus::NotModified,
                         bytes: body.len(),
                         body: Some(body.clone()),
                         error: None,
-                    }
+                    };
                 }
                 // Validators are only sent alongside a cached body, so a 304
                 // without one is an origin misbehaving.
@@ -265,13 +358,15 @@ pub async fn fetch_feed(
                 // A signed source: a freshly downloaded body must match the
                 // detached signature, or it is refused and the next mirror (or
                 // the cached copy) used instead. Skipped when no key is
-                // compiled in, so a keyless build still works. NotModified and
-                // Cached bodies were verified when first stored.
-                if source.sig_url.is_some() && crate::sign::key_configured() {
+                // compiled in, so a keyless build still works. The accepted
+                // signature is kept and stored beside the body so a later 304
+                // or fallback can re-verify the cached bytes offline.
+                let mut accepted_sig: Option<[u8; 64]> = None;
+                if verify_cache {
                     match verify_body(&signature_urls(source, url), text.as_bytes(), timeout).await
                     {
-                        Ok(true) => {}
-                        Ok(false) => {
+                        Ok(Some(sig)) => accepted_sig = Some(sig),
+                        Ok(None) => {
                             tracing::warn!(id = %source.id, %url, "feed signature did not verify; trying the next source");
                             last_error = Some("signature did not verify".into());
                             continue;
@@ -295,6 +390,28 @@ pub async fn fetch_feed(
                                 last_modified: validators.last_modified,
                             };
                             write_atomic(meta_path, &serde_json::to_vec(&meta).unwrap_or_default())
+                        })
+                        .and_then(|()| match accepted_sig {
+                            Some(sig) => {
+                                let sidecar = SigMeta {
+                                    url: url.to_string(),
+                                    sig: hex::encode(sig),
+                                };
+                                write_atomic(
+                                    &sig_path(dir, &source.id),
+                                    &serde_json::to_vec(&sidecar).unwrap_or_default(),
+                                )
+                            }
+                            // No signature (unsigned source or keyless build):
+                            // drop any stale sidecar so it is not mistaken for
+                            // the signature of a newer, unsigned body.
+                            None => match std::fs::remove_file(sig_path(dir, &source.id)) {
+                                Ok(()) => Ok(()),
+                                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                                    Ok(())
+                                }
+                                Err(error) => Err(error),
+                            },
                         });
                     if let Err(error) = written {
                         tracing::warn!(id = %source.id, %error, "could not cache a feed");
@@ -313,13 +430,35 @@ pub async fn fetch_feed(
         }
     }
 
-    match cached_body {
-        Some(body) => FeedResult {
-            status: FeedStatus::Cached,
-            bytes: body.len(),
-            body: Some(body),
-            error: last_error,
-        },
+    // Network failed everywhere: fall back to the cached body, but a signed
+    // source must first re-check those bytes against the stored signature. The
+    // signature is keyed to the URL that produced the cached body (its
+    // `.meta`), so a sidecar for another address is not accepted.
+    match cached_bytes {
+        Some(bytes) => {
+            if verify_cache {
+                let expected_url = stored.as_ref().map(|meta| meta.url.as_str()).unwrap_or("");
+                let verified = cached_signature_line(cache_dir, &source.id, expected_url)
+                    .is_some_and(|line| crate::sign::verify(&bytes, &line));
+                if !verified {
+                    tracing::warn!(id = %source.id, "cached body failed signature verification on fallback; refusing the cache");
+                    return FeedResult {
+                        status: FeedStatus::Error,
+                        body: None,
+                        bytes: 0,
+                        error: last_error
+                            .or_else(|| Some("cached body failed signature verification".into())),
+                    };
+                }
+            }
+            let body = String::from_utf8_lossy(&bytes).into_owned();
+            FeedResult {
+                status: FeedStatus::Cached,
+                bytes: body.len(),
+                body: Some(body),
+                error: last_error,
+            }
+        }
         None => FeedResult {
             status: FeedStatus::Error,
             body: None,
@@ -546,6 +685,59 @@ mod tests {
         assert!(verify_body(&[], b"body", Duration::from_secs(2))
             .await
             .is_err());
+    }
+
+    /// A cached body that was tampered with on disk must not be served when
+    /// the origin answers `304 Not Modified`. The 304 carries no body, so the
+    /// only thing keeping the cache honest is the stored signature: here it
+    /// does not match the (injected) cached bytes, so the cache is refused and
+    /// the result is an error rather than the tampered body.
+    #[tokio::test]
+    async fn a_tampered_cached_body_is_refused_on_a_304() {
+        let (url, full, not_modified) = origin("vless://original\n").await;
+        let dir = scratch("tampered304");
+        std::fs::create_dir_all(&dir).unwrap();
+        let id = "tampered";
+
+        // A cached body that does not match the signature stored beside it.
+        std::fs::write(dir.join(format!("{id}.txt")), "vless://injected\n").unwrap();
+        let meta = Meta {
+            url: url.clone(),
+            etag: Some("\"v1\"".into()),
+            last_modified: None,
+        };
+        std::fs::write(
+            dir.join(format!("{id}.meta")),
+            serde_json::to_vec(&meta).unwrap(),
+        )
+        .unwrap();
+        // A well-formed signature that does not verify the cached bytes.
+        let sidecar = SigMeta {
+            url: url.clone(),
+            sig: "00".repeat(64),
+        };
+        std::fs::write(
+            dir.join(format!("{id}.sig")),
+            serde_json::to_vec(&sidecar).unwrap(),
+        )
+        .unwrap();
+
+        let source = FeedSource {
+            id: id.into(),
+            url: url.clone(),
+            tier: 1,
+            sig_url: Some(format!("{url}.sig")),
+            mirrors: Vec::new(),
+        };
+        let result = fetch_feed(&source, Some(&dir), Duration::from_secs(5)).await;
+
+        // The origin confirmed the cached body is current (one 304, no full
+        // fetch), but its signature does not match, so nothing is served.
+        assert_eq!(not_modified.load(Ordering::SeqCst), 1);
+        assert_eq!(full.load(Ordering::SeqCst), 0);
+        assert_eq!(result.status, FeedStatus::Error);
+        assert!(result.body.is_none());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

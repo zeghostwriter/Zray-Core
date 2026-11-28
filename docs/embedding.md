@@ -20,20 +20,20 @@ ones it calls. The terminal app uses these, which is a good starting list:
 ```toml
 # Cargo.toml of the front end
 [workspace.dependencies]
-zero-core      = { git = "https://github.com/ZeroNetTeam/Zray-Core", version = "0.1.0", branch = "main" }
-zero-config    = { git = "https://github.com/ZeroNetTeam/Zray-Core", version = "0.1.0", branch = "main" }
-zero-runtime   = { git = "https://github.com/ZeroNetTeam/Zray-Core", version = "0.1.0", branch = "main" }
-zero-tun       = { git = "https://github.com/ZeroNetTeam/Zray-Core", version = "0.1.0", branch = "main" }
-zero-discovery = { git = "https://github.com/ZeroNetTeam/Zray-Core", version = "0.1.0", branch = "main" }
-zero-provision = { git = "https://github.com/ZeroNetTeam/Zray-Core", version = "0.1.0", branch = "main" }
+zero-core      = { git = "https://github.com/zeghostwriter/Zray-Core", version = "0.1.0", branch = "main" }
+zero-config    = { git = "https://github.com/zeghostwriter/Zray-Core", version = "0.1.0", branch = "main" }
+zero-runtime   = { git = "https://github.com/zeghostwriter/Zray-Core", version = "0.1.0", branch = "main" }
+zero-tun       = { git = "https://github.com/zeghostwriter/Zray-Core", version = "0.1.0", branch = "main" }
+zero-discovery = { git = "https://github.com/zeghostwriter/Zray-Core", version = "0.1.0", branch = "main" }
+zero-provision = { git = "https://github.com/zeghostwriter/Zray-Core", version = "0.1.0", branch = "main" }
 # ... zero-scanner, zero-evasion, zero-security, zero-transport as needed
 
 # Cargo ignores a dependency's own [patch] and [profile], so a front end repeats
 # them. Leave the patch out and the core is built against stock rustls instead
 # of the vendored fork (ClientHello shaping) and without the netstack fix.
 [patch.crates-io]
-rustls           = { git = "https://github.com/ZeroNetTeam/Zray-Core", branch = "main" }
-netstack-smoltcp = { git = "https://github.com/ZeroNetTeam/Zray-Core", branch = "main" }
+rustls           = { git = "https://github.com/zeghostwriter/Zray-Core", branch = "main" }
+netstack-smoltcp = { git = "https://github.com/zeghostwriter/Zray-Core", branch = "main" }
 ```
 
 The `version` is there for cargo-deny, which rejects wildcard requirements.

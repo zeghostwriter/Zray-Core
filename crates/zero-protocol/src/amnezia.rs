@@ -20,6 +20,15 @@ const COOKIE_REPLY: u32 = 3;
 const TRANSPORT_DATA: u32 = 4;
 const MAX_JUNK_COUNT: u16 = 64;
 const MAX_PADDING: u16 = 4096;
+/// A safe ceiling on the obfuscation memory one handshake can request: the
+/// worst-case total of every junk datagram held at once, plus the widest
+/// single-packet padding. The per-field limits bound each knob on its own; this
+/// bounds their product, so a config that is legal field by field still cannot
+/// ask the allocator for an unbounded block. 256 KiB sits far above any shipped
+/// preset (WARP asks for a few hundred bytes) and below the ~266 KiB the
+/// per-field maxima would otherwise permit, so it is a real cap and not a net
+/// that can never fire.
+const MAX_OBFUSCATION_BUDGET: usize = 256 * 1024;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RangeU16 {
@@ -159,7 +168,49 @@ impl AmneziaParams {
                 }
             }
         }
+        // Aggregate ceiling, checked last so a field-specific problem above is
+        // still reported first for diagnosability. The error names the computed
+        // total, the ceiling, and the two parts it came from.
+        let budget = self.obfuscation_budget();
+        if budget > MAX_OBFUSCATION_BUDGET {
+            return Err(format!(
+                "AmneziaWG obfuscation budget {budget} bytes exceeds the \
+                 {MAX_OBFUSCATION_BUDGET}-byte ceiling (junk {} + padding {})",
+                self.junk_bytes(),
+                self.peak_padding()
+            ));
+        }
         Ok(())
+    }
+
+    /// Worst-case total bytes of junk [`junk_packets`] can hold at once: every
+    /// datagram at its maximum size. Both factors are bounded by the per-field
+    /// checks (`junk_count <= MAX_JUNK_COUNT`, `junk_size.max <= MAX_PADDING`),
+    /// so the product fits a `usize` on every supported target.
+    fn junk_bytes(self) -> usize {
+        self.junk_count as usize * self.junk_size.max as usize
+    }
+
+    /// Largest padding any single packet can grow by. [`encode_packet`] pads one
+    /// datagram at a time, so the peak padding allocation is the widest of the
+    /// four ranges, not their sum.
+    fn peak_padding(self) -> usize {
+        [
+            self.init_padding.max,
+            self.response_padding.max,
+            self.cookie_padding.max,
+            self.transport_padding.max,
+        ]
+        .into_iter()
+        .max()
+        .unwrap_or(0) as usize
+    }
+
+    /// The aggregate memory this config can request for one handshake: all junk
+    /// datagrams held together plus the widest single-packet padding. This is
+    /// the quantity [`validate`] caps at [`MAX_OBFUSCATION_BUDGET`].
+    fn obfuscation_budget(self) -> usize {
+        self.junk_bytes() + self.peak_padding()
     }
 
     fn packet_shape(self, kind: PacketKind) -> (RangeU16, HeaderRange) {
@@ -210,8 +261,14 @@ pub fn packet_kind(packet: &[u8]) -> Option<PacketKind> {
 /// Generate the bounded junk datagrams sent before a handshake initiation.
 pub fn junk_packets(params: AmneziaParams, rng: &mut impl Rng) -> Result<Vec<Vec<u8>>, String> {
     params.validate()?;
-    let mut packets = Vec::with_capacity(params.junk_count as usize);
-    for _ in 0..params.junk_count {
+    // `validate` has now bounded both the count and the per-datagram size, so
+    // the total is known up front. Reserve the outer vector once at that count
+    // so pushing each datagram never reallocates the pointer array mid-loop;
+    // each inner buffer is allocated at exactly its chosen length, so neither
+    // level grows.
+    let count = params.junk_count as usize;
+    let mut packets = Vec::with_capacity(count);
+    for _ in 0..count {
         let length = params.junk_size.choose(rng) as usize;
         let mut packet = vec![0u8; length];
         rng.fill(packet.as_mut_slice());
@@ -896,5 +953,92 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// The shipped WARP profile is the smallest obfuscation any preset ships
+    /// (`jc = 4`, junk 40..70, no padding). The aggregate ceiling must never
+    /// reject a real preset, so this pins that the budget sits far above it: the
+    /// cap exists for pathological configs, not ordinary ones.
+    #[test]
+    fn shipped_warp_preset_is_valid_and_far_under_the_budget() {
+        let warp = AmneziaParams {
+            junk_count: 4,
+            junk_size: RangeU16 { min: 40, max: 70 },
+            ..AmneziaParams::default()
+        };
+        warp.validate()
+            .expect("the shipped WARP junk profile must validate");
+        // Four datagrams of at most 70 bytes each, and no padding.
+        assert_eq!(warp.junk_bytes(), 280);
+        assert_eq!(warp.peak_padding(), 0);
+        assert!(warp.obfuscation_budget() < MAX_OBFUSCATION_BUDGET);
+    }
+
+    /// A config can be legal field by field and still ask the allocator for an
+    /// unbounded block, because the per-field maxima multiply. This pins the
+    /// aggregate ceiling that [`validate`] checks last, and the inclusive
+    /// boundary just below it that must still pass.
+    #[test]
+    fn aggregate_budget_caps_junk_plus_padding_that_fields_allow() {
+        // Every field is within its own limit (count 64, sizes 4096), but the
+        // junk alone is 64 * 4096 = 256 KiB and one 4096-byte padding pushes the
+        // total over the ceiling.
+        let mut over = AmneziaParams {
+            junk_count: MAX_JUNK_COUNT,
+            junk_size: RangeU16 {
+                min: 0,
+                max: MAX_PADDING,
+            },
+            transport_padding: RangeU16::fixed(MAX_PADDING),
+            ..AmneziaParams::default()
+        };
+        // The per-field checks pass; only the aggregate fails, and its message
+        // names the computed total and the ceiling for diagnosis.
+        assert!(over.junk_count <= MAX_JUNK_COUNT && over.junk_size.max <= MAX_PADDING);
+        let err = over
+            .validate()
+            .expect_err("the aggregate ceiling must reject this config");
+        assert!(err.contains("obfuscation budget"), "{err}");
+        assert!(err.contains(&MAX_OBFUSCATION_BUDGET.to_string()), "{err}");
+
+        // One fewer junk datagram lands exactly on the ceiling, which is allowed
+        // because the cap is `> ceiling` and not `>=`, so the boundary is
+        // inclusive.
+        over.junk_count = MAX_JUNK_COUNT - 1;
+        over.validate()
+            .expect("a total equal to the ceiling is still allowed");
+    }
+
+    /// The three malformed-range shapes the parser must refuse, each with its
+    /// own field-specific message so an operator can tell them apart: an
+    /// inverted ("negative"-width) range, a value past the per-field byte cap,
+    /// and two header ranges that overlap and would make the type word ambiguous.
+    #[test]
+    fn inverted_oversized_and_overlapping_ranges_are_each_refused() {
+        // Inverted range: the low bound is above the high bound.
+        let mut inverted = params();
+        inverted.junk_size = RangeU16 { min: 100, max: 50 };
+        assert!(inverted.validate().is_err(), "an inverted range is refused");
+
+        // Oversized junk size past the per-field byte cap.
+        let mut big_junk = params();
+        big_junk.junk_size = RangeU16 {
+            min: 0,
+            max: MAX_PADDING + 1,
+        };
+        assert!(big_junk.validate().is_err(), "oversized junk is refused");
+
+        // Oversized single-packet padding past the per-field byte cap.
+        let mut big_pad = params();
+        big_pad.init_padding = RangeU16::fixed(MAX_PADDING + 1);
+        assert!(big_pad.validate().is_err(), "oversized padding is refused");
+
+        // Overlapping header ranges make the restored type word ambiguous.
+        let mut overlap = params();
+        overlap.cookie_header = HeaderRange { min: 100, max: 300 };
+        assert!(
+            overlap.validate().is_err(),
+            "overlapping header ranges are refused"
+        );
     }
 }

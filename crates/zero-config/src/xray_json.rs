@@ -624,6 +624,28 @@ fn parse_inbound(v: &Value, idx: usize, _out: &mut ParseOutput) -> R<Inbound> {
         _ => SocksAuth::None,
     };
 
+    let listen = Address::parse_host(
+        v.get("listen")
+            .and_then(Value::as_str)
+            .unwrap_or("127.0.0.1"),
+    );
+    // An unauthenticated proxy on a reachable address is an open relay: any
+    // LAN neighbour can use this machine's connections. Only loopback is
+    // implicitly private; a name may resolve anywhere, so it needs the same
+    // opt-in as a wildcard. LISTEN is deliberate: TUN, WireGuard and server
+    // inbounds have their own authentication and are not affected.
+    if matches!(
+        protocol,
+        InboundProtocol::Socks | InboundProtocol::Http | InboundProtocol::Mixed
+    ) && socks_auth == SocksAuth::None
+        && !matches!(&listen, Address::Ip(ip) if ip.is_loopback())
+        && !allows_lan_without_auth(v)
+    {
+        return Err(format!(
+            "{path}: a {proto} inbound listening on {listen} has no authentication; bind it to a loopback address, set settings.auth to \"password\" with accounts, or set allowLanNoAuth to true"
+        ));
+    }
+
     let sniffing = v
         .get("sniffing")
         .map(|s| {
@@ -658,11 +680,7 @@ fn parse_inbound(v: &Value, idx: usize, _out: &mut ParseOutput) -> R<Inbound> {
 
     Ok(Inbound {
         tag: Arc::from(v.get("tag").and_then(Value::as_str).unwrap_or("in")),
-        listen: Address::parse_host(
-            v.get("listen")
-                .and_then(Value::as_str)
-                .unwrap_or("127.0.0.1"),
-        ),
+        listen,
         port: match v.get("port").and_then(Value::as_u64) {
             Some(port) if port <= u16::MAX as u64 => port as u16,
             Some(_) => return Err(format!("{path}.port is invalid")),
@@ -697,6 +715,20 @@ fn parse_inbound(v: &Value, idx: usize, _out: &mut ParseOutput) -> R<Inbound> {
                 })
             })
             .unwrap_or(false),
+    })
+}
+
+/// The explicit consent needed to run an unauthenticated proxy on a reachable
+/// address. Only a literal `true` counts: a present-but-false or a string is
+/// not an opt-in. Accepting it in `settings` as well as on the inbound keeps
+/// the two shapes Xray panels emit equivalent.
+fn allows_lan_without_auth(v: &Value) -> bool {
+    ["allowLanNoAuth", "allow_lan_no_auth"].iter().any(|key| {
+        v.get(key).and_then(Value::as_bool) == Some(true)
+            || v.get("settings")
+                .and_then(|settings| settings.get(key))
+                .and_then(Value::as_bool)
+                == Some(true)
     })
 }
 
@@ -4666,6 +4698,33 @@ pub(crate) fn parse_xhttp_download(v: &Value, path: &str) -> R<XhttpDownloadConf
     })
 }
 
+/// Bits of `SO_MARK` a config may ask for. The upper half is reserved for
+/// kernel and system marks; a config that sets one would silently leave the
+/// policy route the rest of the mark was meant to select. The mask is passed
+/// to [`parse_mark`], so a build with a different convention can change it in
+/// one place.
+pub(crate) const DEFAULT_MARK_MASK: u32 = 0x0000_ffff;
+
+/// Read an `SO_MARK` value, rejecting anything that cannot be applied as
+/// asked: a number above `u32`, a sign, or a bit outside `allowed_mask`.
+/// `allowed_mask` is the set of bits this build lets config own.
+fn parse_mark(value: Option<&Value>, path: &str, allowed_mask: u32) -> R<Option<u32>> {
+    let Some(value) = value.filter(|value| !value.is_null()) else {
+        return Ok(None);
+    };
+    let number = value.as_u64().ok_or_else(|| {
+        format!("{path}.streamSettings.sockopt.mark must be a non-negative integer")
+    })?;
+    let mark = u32::try_from(number)
+        .map_err(|_| format!("{path}.streamSettings.sockopt.mark {number} is larger than u32"))?;
+    if mark & !allowed_mask != 0 {
+        return Err(format!(
+            "{path}.streamSettings.sockopt.mark 0x{mark:08x} uses reserved bits outside 0x{allowed_mask:08x}"
+        ));
+    }
+    Ok(Some(mark))
+}
+
 fn parse_sockopt(v: &Value, path: &str) -> R<Sockopt> {
     let domain_strategy = match v.get("domainStrategy") {
         Some(value) => {
@@ -4705,10 +4764,7 @@ fn parse_sockopt(v: &Value, path: &str) -> R<Sockopt> {
                 .map_or(4, |value| u32::try_from(value).unwrap_or(u32::MAX)),
         }),
         dialer_proxy: v.get("dialerProxy").and_then(Value::as_str).map(Arc::from),
-        mark: v
-            .get("mark")
-            .and_then(Value::as_u64)
-            .and_then(|m| u32::try_from(m).ok()),
+        mark: parse_mark(v.get("mark"), path, DEFAULT_MARK_MASK)?,
         // Trimmed and dropped when blank, so an empty `tcpCongestion` means
         // "system default" rather than a request to set a sockopt named "".
         tcp_congestion: v
@@ -4754,6 +4810,9 @@ fn parse_sockopt(v: &Value, path: &str) -> R<Sockopt> {
 /// `int` or `str`.
 fn parse_custom_sockopt(v: &Value, path: &str) -> R<Vec<zero_core::custom_sockopt::CustomSockopt>> {
     use zero_core::custom_sockopt::{CustomSockopt, CustomValue};
+    // Linux option numbers; customSockopt is applied only there.
+    const SOL_SOCKET: i32 = 1;
+    const SO_MARK: i32 = 9;
     let Some(list) = v.get("customSockopt").and_then(Value::as_array) else {
         return Ok(Vec::new());
     };
@@ -4781,6 +4840,9 @@ fn parse_custom_sockopt(v: &Value, path: &str) -> R<Vec<zero_core::custom_sockop
         let text = |key: &str| entry.get(key).and_then(Value::as_str).unwrap_or("");
         let opt = number(entry.get("opt"), "opt", at)?
             .ok_or_else(|| format!("{path}.sockopt.customSockopt[{at}].opt is required"))?;
+        // A raw option entry must not be a way around the `mark` checks: the
+        // same mask applies whichever spelling the config uses.
+        let level = number(entry.get("level"), "level", at)?.unwrap_or(6);
         let value = match text("type") {
             "int" => CustomValue::Int(number(entry.get("value"), "value", at)?.unwrap_or(0)),
             "str" => CustomValue::Bytes(text("value").as_bytes().to_vec()),
@@ -4790,11 +4852,25 @@ fn parse_custom_sockopt(v: &Value, path: &str) -> R<Vec<zero_core::custom_sockop
                 ))
             }
         };
+        if level == SOL_SOCKET && opt == SO_MARK {
+            let mark = match &value {
+                CustomValue::Int(number) => u32::try_from(*number).ok(),
+                CustomValue::Bytes(_) => None,
+            }
+            .ok_or_else(|| {
+                format!("{path}.sockopt.customSockopt[{at}].value is not a valid SO_MARK")
+            })?;
+            if mark & !DEFAULT_MARK_MASK != 0 {
+                return Err(format!(
+                    "{path}.sockopt.customSockopt[{at}].value 0x{mark:08x} uses reserved bits outside 0x{DEFAULT_MARK_MASK:08x}"
+                ));
+            }
+        }
         options.push(CustomSockopt {
             system: Some(text("system").to_string()).filter(|system| !system.is_empty()),
             network: text("network").to_string(),
             // Xray's default level is TCP.
-            level: number(entry.get("level"), "level", at)?.unwrap_or(6),
+            level,
             opt,
             value,
         });
@@ -8272,5 +8348,129 @@ mod tests {
             std::time::Duration::from_secs(90)
         );
         assert_eq!(&*observatory.subject_selector[0], "proxy");
+    }
+
+    /// An inbound parsed on its own, with the listen address, protocol and
+    /// accounts a test gives it.
+    fn proxy_inbound(
+        protocol: &str,
+        listen: &str,
+        settings: serde_json::Value,
+    ) -> serde_json::Value {
+        serde_json::json!({
+            "tag": "proxy", "protocol": protocol, "listen": listen, "port": 1080,
+            "settings": settings,
+        })
+    }
+
+    fn parse_proxy(inbound: &serde_json::Value) -> R<Inbound> {
+        parse_inbound(inbound, 0, &mut ParseOutput::default())
+    }
+
+    #[test]
+    fn a_wildcard_noauth_proxy_is_rejected() {
+        for (protocol, settings) in [
+            ("socks", serde_json::json!({"auth": "noauth"})),
+            ("http", serde_json::json!({})),
+            ("mixed", serde_json::json!({"auth": "none"})),
+        ] {
+            for listen in ["0.0.0.0", "::", "192.0.2.1"] {
+                let inbound = proxy_inbound(protocol, listen, settings.clone());
+                let error = parse_proxy(&inbound).unwrap_err();
+                assert!(
+                    error.contains("no authentication") && error.contains("allowLanNoAuth"),
+                    "{protocol} on {listen}: {error}"
+                );
+            }
+        }
+        let mut inbound = proxy_inbound("socks", "0.0.0.0", serde_json::json!({}));
+        inbound["allowLanNoAuth"] = serde_json::json!(false);
+        assert!(parse_proxy(&inbound).is_err(), "false is not an opt-in");
+    }
+
+    #[test]
+    fn a_wildcard_proxy_with_a_password_is_accepted() {
+        let settings = serde_json::json!({
+            "auth": "password", "accounts": [{"user": "a", "pass": "b"}]
+        });
+        for protocol in ["socks", "http", "mixed"] {
+            let inbound = proxy_inbound(protocol, "0.0.0.0", settings.clone());
+            let parsed = parse_proxy(&inbound).unwrap_or_else(|e| panic!("{protocol}: {e}"));
+            assert!(
+                matches!(parsed.socks_auth, SocksAuth::Password(_)),
+                "{protocol} must keep its accounts"
+            );
+        }
+    }
+
+    #[test]
+    fn a_loopback_proxy_without_auth_is_accepted() {
+        for listen in ["127.0.0.1", "::1"] {
+            let inbound = proxy_inbound("socks", listen, serde_json::json!({"auth": "noauth"}));
+            let parsed = parse_proxy(&inbound).unwrap_or_else(|e| panic!("{listen}: {e}"));
+            assert_eq!(parsed.socks_auth, SocksAuth::None);
+            assert_eq!(parsed.listen.to_string(), listen);
+        }
+        // An absent listen is the loopback default.
+        let mut inbound = proxy_inbound("http", "127.0.0.1", serde_json::json!({}));
+        inbound.as_object_mut().unwrap().remove("listen");
+        assert!(parse_proxy(&inbound).is_ok());
+    }
+
+    #[test]
+    fn an_explicit_opt_in_allows_a_lan_proxy_without_auth() {
+        for (at, key) in [
+            (0, "allowLanNoAuth"),
+            (1, "allowLanNoAuth"),
+            (0, "allow_lan_no_auth"),
+        ] {
+            let mut inbound = proxy_inbound("mixed", "0.0.0.0", serde_json::json!({}));
+            if at == 0 {
+                inbound[key] = serde_json::json!(true);
+            } else {
+                inbound["settings"][key] = serde_json::json!(true);
+            }
+            let parsed = parse_proxy(&inbound).unwrap_or_else(|e| panic!("{key}: {e}"));
+            assert_eq!(parsed.socks_auth, SocksAuth::None);
+        }
+    }
+
+    #[test]
+    fn non_proxy_inbounds_are_not_scope_limited_to_loopback() {
+        let tun = serde_json::json!({
+            "protocol": "tun", "listen": "0.0.0.0",
+            "settings": {"name": "tun0"},
+        });
+        assert!(parse_proxy(&tun).is_ok());
+    }
+
+    #[test]
+    fn routing_marks_are_checked_against_the_configured_mask() {
+        let sockopt = |mark: serde_json::Value| {
+            parse_sockopt(
+                &serde_json::json!({"mark": mark}),
+                "inbounds[0].streamSettings.sockopt",
+            )
+        };
+        assert_eq!(sockopt(serde_json::json!(4660)).unwrap().mark, Some(4660));
+        assert_eq!(sockopt(serde_json::json!(65535)).unwrap().mark, Some(65535));
+        assert_eq!(sockopt(serde_json::json!(null)).unwrap().mark, None);
+        assert!(sockopt(serde_json::json!(4294967296_u64))
+            .unwrap_err()
+            .contains("larger than u32"));
+        assert!(sockopt(serde_json::json!(65536))
+            .unwrap_err()
+            .contains("reserved bits"));
+        assert!(sockopt(serde_json::json!(-1))
+            .unwrap_err()
+            .contains("non-negative integer"));
+        // The mask is a parameter, so another build can own different bits.
+        assert_eq!(
+            parse_mark(Some(&serde_json::json!(65536)), "p", u32::MAX).unwrap(),
+            Some(65536)
+        );
+        assert!(parse_mark(Some(&serde_json::json!(1)), "p", 0)
+            .unwrap_err()
+            .contains("reserved bits"));
     }
 }

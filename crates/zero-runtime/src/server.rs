@@ -1985,11 +1985,12 @@ impl Server {
                 if *udp {
                     let tag = inbound.tag.clone();
                     if transparent {
-                        let socket = zero_net::transparent::TransparentUdp::bind(addr)?;
+                        let mark = inbound.sockopt.mark;
+                        let socket = zero_net::transparent::TransparentUdp::bind(addr, mark)?;
                         info!(tag = %inbound.tag, %addr, protocol = "dokodemo (tproxy udp)", "listening");
                         let me = Arc::clone(&self);
                         handles_vec.push(tokio::spawn(async move {
-                            me.serve_tproxy_udp(socket, id, tag).await;
+                            me.serve_tproxy_udp(socket, id, tag, mark).await;
                         }));
                     } else if let Some(target) = target.clone() {
                         let socket = UdpSocket::bind(addr).await?;
@@ -3809,6 +3810,7 @@ impl Server {
             no_packet_info: true,
             max_packet_size: 65_535,
             mtu: inherited.map_or(config.mtu, |handover| handover.mtu),
+            backpressure: cfg!(target_os = "linux"),
         };
         let opened = match inherited {
             // SAFETY: the descriptor came from `inherited::take`, which yields
@@ -4255,6 +4257,7 @@ impl Server {
         socket: zero_net::transparent::TransparentUdp,
         id: InboundId,
         tag: Arc<str>,
+        mark: Option<u32>,
     ) {
         type Flow = (SocketAddr, SocketAddr);
         let (mut relay, mut replies) =
@@ -4288,7 +4291,7 @@ impl Server {
                         if senders.len() >= 256 {
                             senders.clear();
                         }
-                        match zero_net::transparent::reply_socket(original) {
+                        match zero_net::transparent::reply_socket(original, mark) {
                             Ok(sender) => {
                                 senders.insert(original, sender);
                             }

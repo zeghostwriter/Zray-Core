@@ -23,7 +23,7 @@ if [[ $# -ne 1 || ! -f "$1/Cargo.toml" ]]; then
 fi
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 consumer="$(cd "$1" && pwd)"
-repo="https://github.com/ZeroNetTeam/Zray-Core"
+repo="https://github.com/zeghostwriter/Zray-Core"
 
 mkdir -p "$consumer/.cargo"
 python3 - "$here" "$repo" > "$consumer/.cargo/config.toml" <<'PY'
