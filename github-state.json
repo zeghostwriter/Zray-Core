@@ -1,0 +1,1527 @@
+{
+  "files": {
+    "https://raw.githubusercontent.com/0xAKIRAVX/DNC-VPN/main/sub-extra.txt": {
+      "repo": "0xAKIRAVX/DNC-VPN",
+      "found": 1798303195,
+      "worked": 1798316941,
+      "alive": 20
+    },
+    "https://raw.githubusercontent.com/0xAKIRAVX/DNC-VPN/main/sub-selected.txt": {
+      "repo": "0xAKIRAVX/DNC-VPN",
+      "found": 1798303195,
+      "worked": 1798316941,
+      "alive": 1
+    },
+    "https://raw.githubusercontent.com/0xAKIRAVX/DNC-VPN/main/sub.txt": {
+      "repo": "0xAKIRAVX/DNC-VPN",
+      "found": 1798303195,
+      "worked": 1798316941,
+      "alive": 20
+    },
+    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/fast/configs.txt": {
+      "repo": "0xRadikal/Free-v2ray-Configs",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 86
+    },
+    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/iran/configs.txt": {
+      "repo": "0xRadikal/Free-v2ray-Configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/Farid-Karimi-Config-Collector-mixed_iran.txt": {
+      "repo": "10Dream/sub-mod",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 33
+    },
+    "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-V2rayCollector-mixed_iran.txt": {
+      "repo": "10Dream/sub-mod",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/Farid-Karimi-Config-Collector-mixed_iran.txt": {
+      "repo": "10Dream/sub-mod",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/3000S-HTTP/sNSub/main/output/configs.txt": {
+      "repo": "3000S-HTTP/sNSub",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 14
+    },
+    "https://raw.githubusercontent.com/3000S-HTTP/sNSub/main/output/configs_vless_vmess.txt": {
+      "repo": "3000S-HTTP/sNSub",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 101
+    },
+    "https://raw.githubusercontent.com/3000S-HTTP/sNSub/main/output/vless.txt": {
+      "repo": "3000S-HTTP/sNSub",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 101
+    },
+    "https://raw.githubusercontent.com/3yed-61/V2rayCollector/main/sub/vmess": {
+      "repo": "3yed-61/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/sub.txt": {
+      "repo": "ALIILAPRO/v2rayNG-Config",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Adan03ac/ADAN-V2Ray-Free-Pack/main/subscription.txt": {
+      "repo": "Adan03ac/ADAN-V2Ray-Free-Pack",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs.txt": {
+      "repo": "AmirVoid12/Free-Configs",
+      "found": 1798316941,
+      "worked": 1798316941,
+      "alive": 20
+    },
+    "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_plain.txt": {
+      "repo": "AmirVoid12/Free-Configs",
+      "found": 1798316941,
+      "worked": 1798316941,
+      "alive": 20
+    },
+    "https://raw.githubusercontent.com/Andrejewild/bypass-whitelist-vpn/main/sub.txt": {
+      "repo": "Andrejewild/bypass-whitelist-vpn",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/sub.txt": {
+      "repo": "Andrejewild/happ-v2rayng-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt": {
+      "repo": "Andrejewild/hiddify-singbox-configs-ru",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Andrejewild/megavpn-russia-official/main/sub.txt": {
+      "repo": "Andrejewild/megavpn-russia-official",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Andrejewild/vless-free-keys-russia/main/sub.txt": {
+      "repo": "Andrejewild/vless-free-keys-russia",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Andrejewild/youtube-discord-vless-2026/main/sub.txt": {
+      "repo": "Andrejewild/youtube-discord-vless-2026",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Iran.txt": {
+      "repo": "Argh94/V2RayAutoConfig",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Tuic.txt": {
+      "repo": "Argh94/V2RayAutoConfig",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Vless.txt": {
+      "repo": "Argh94/V2RayAutoConfig",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 19
+    },
+    "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/All/All_Configs_Sub.txt": {
+      "repo": "AriyanMLZM/github-v2ray-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/All/Base64/All_Configs_base64_Sub.txt": {
+      "repo": "AriyanMLZM/github-v2ray-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Sub1.txt": {
+      "repo": "AriyanMLZM/github-v2ray-configs",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 14
+    },
+    "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0001.txt": {
+      "repo": "Au1rxx/free-vpn-subscriptions",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 23
+    },
+    "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0002.txt": {
+      "repo": "Au1rxx/free-vpn-subscriptions",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0003.txt": {
+      "repo": "Au1rxx/free-vpn-subscriptions",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 39
+    },
+    "https://raw.githubusercontent.com/BS1388/SUB-USA/main/USA-Vless-%5B%40BS1388%5D.txt": {
+      "repo": "BS1388/SUB-USA",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 24
+    },
+    "https://raw.githubusercontent.com/BS1388/SUB-USA/main/subs.txt": {
+      "repo": "BS1388/SUB-USA",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/BlackKillrt/config_for_V2Ray/main/ConfigMan": {
+      "repo": "BlackKillrt/config_for_V2Ray",
+      "found": 1798303195,
+      "worked": 1798316941,
+      "alive": 25
+    },
+    "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs": {
+      "repo": "CAA-Family/CAA_V2ray",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-protocol/reality.txt": {
+      "repo": "CAA-Family/CAA_V2ray",
+      "found": 1798275832,
+      "worked": 1798316941,
+      "alive": 140
+    },
+    "https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/iran-verified.txt": {
+      "repo": "CAA-Family/CAA_V2ray",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs": {
+      "repo": "CNT-Cafe/Public-Configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ERGFT/vpn-core/main/vendor/rustls-reality-patch/LICENSE-APACHE": {
+      "repo": "ERGFT/vpn-core",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ERGFT/vpn-core/main/vendor/rustls-reality-patch/LICENSE-ISC": {
+      "repo": "ERGFT/vpn-core",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ERGFT/vpn-core/main/vendor/rustls-reality-patch/LICENSE-MIT": {
+      "repo": "ERGFT/vpn-core",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Egor051/vpnbot/main/i18n/console_allowed.txt": {
+      "repo": "Egor051/vpnbot",
+      "found": 1798316941,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Firmfox/Proxify/main/v2ray_configs/separated_by_protocol/mixed.txt": {
+      "repo": "Firmfox/Proxify",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Firmfox/Proxify/main/v2ray_configs/subscriptions/subscription-1.txt": {
+      "repo": "Firmfox/Proxify",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Firmfox/Proxify/main/v2ray_configs/subscriptions/subscription-2.txt": {
+      "repo": "Firmfox/Proxify",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/configs/all.txt": {
+      "repo": "Freedom-Guard-Builder/Freedom-Finder",
+      "found": 1798303195,
+      "worked": 1798316941,
+      "alive": 29
+    },
+    "https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/configs/mixed.txt": {
+      "repo": "Freedom-Guard-Builder/Freedom-Finder",
+      "found": 1798303195,
+      "worked": 1798316941,
+      "alive": 14
+    },
+    "https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/configs/mobile.txt": {
+      "repo": "Freedom-Guard-Builder/Freedom-Finder",
+      "found": 1798303195,
+      "worked": 1798316941,
+      "alive": 29
+    },
+    "https://raw.githubusercontent.com/FujitaKinzoku/KalimeraWG/main/roles/operations/files/proxy-trackers.txt": {
+      "repo": "FujitaKinzoku/KalimeraWG",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/HenryCooper86/vpn-sync/main/server/bin/vpn-openvpn-fallback": {
+      "repo": "HenryCooper86/vpn-sync",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/HenryCooper86/vpn-sync/main/server/bin/vpn-sub": {
+      "repo": "HenryCooper86/vpn-sync",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/HenryCooper86/vpn-sync/main/server/bin/vpn-uninstall": {
+      "repo": "HenryCooper86/vpn-sync",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Idolvpn/Automate-V2ray-Config-Collector/main/configs/lite_mix_sub.txt": {
+      "repo": "Idolvpn/Automate-V2ray-Config-Collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Idolvpn/Automate-V2ray-Config-Collector/main/configs/mix.txt": {
+      "repo": "Idolvpn/Automate-V2ray-Config-Collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Idolvpn/Automate-V2ray-Config-Collector/main/configs/mix_sub.txt": {
+      "repo": "Idolvpn/Automate-V2ray-Config-Collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Kurdeus/V2ray-Workflow/main/configs/healthy.txt": {
+      "repo": "Kurdeus/V2ray-Workflow",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt": {
+      "repo": "Leechuihui/FreeHarbor",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/vless.txt": {
+      "repo": "Leechuihui/FreeHarbor",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/vmess.txt": {
+      "repo": "Leechuihui/FreeHarbor",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/mix_sub.txt": {
+      "repo": "MahanKenway/Freedom-V2Ray",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/vless_sub.txt": {
+      "repo": "MahanKenway/Freedom-V2Ray",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/all_sub.txt": {
+      "repo": "MatinGhanbari/v2ray-configs",
+      "found": 1798316941,
+      "worked": 1798316941,
+      "alive": 44
+    },
+    "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt": {
+      "repo": "MatinGhanbari/v2ray-configs",
+      "found": 1798316941,
+      "worked": 1798316941,
+      "alive": 44
+    },
+    "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/warp/all_sub.txt": {
+      "repo": "MatinGhanbari/v2ray-configs",
+      "found": 1798316941,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MaxFreudDrethe/VCC/main/configs/all.txt": {
+      "repo": "MaxFreudDrethe/VCC",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MaxFreudDrethe/VCC/main/configs/reality.txt": {
+      "repo": "MaxFreudDrethe/VCC",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MaxFreudDrethe/VCC/main/configs/vless.txt": {
+      "repo": "MaxFreudDrethe/VCC",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Mehinator/Derafsh/main/Derafsh.Client/Resources/Raw/iran_ip.txt": {
+      "repo": "Mehinator/Derafsh",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Mehinator/Derafsh/main/derafsh_sub.txt": {
+      "repo": "Mehinator/Derafsh",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix": {
+      "repo": "MhdiTaheri/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/vless": {
+      "repo": "MhdiTaheri/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/vmess": {
+      "repo": "MhdiTaheri/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector_Py/main/sub/Mix/mix.txt": {
+      "repo": "MhdiTaheri/V2rayCollector_Py",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Mistgate/mistgate/main/internal/panel/logcodes/allowlist.txt": {
+      "repo": "Mistgate/mistgate",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Mistgate/mistgate/main/third_party/reality/LICENSE-Go": {
+      "repo": "Mistgate/mistgate",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/Tested.txt": {
+      "repo": "MohammadBahemmat/V2ray-Collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/servers/vless_servers.txt": {
+      "repo": "MohammadBahemmat/V2ray-Collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Mokafela/Config-Finder/master/split/sub-AF.txt": {
+      "repo": "Mokafela/Config-Finder",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Mokafela/Config-Finder/master/split/sub-ALL.txt": {
+      "repo": "Mokafela/Config-Finder",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Mokafela/Config-Finder/master/split/sub-AT.txt": {
+      "repo": "Mokafela/Config-Finder",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/protocols/vless.txt": {
+      "repo": "MustafaBaqer/VestraNet-Nodes",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/subscriptions/mix-base64.txt": {
+      "repo": "MustafaBaqer/VestraNet-Nodes",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/subscriptions/mix-normal.txt": {
+      "repo": "MustafaBaqer/VestraNet-Nodes",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/NotDev83/NotDev-VPN/main/assets/scanner/vless-cidrs.txt": {
+      "repo": "NotDev83/NotDev-VPN",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub.txt": {
+      "repo": "ProblemTheCode/SylphNet-public",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub_plain.txt": {
+      "repo": "ProblemTheCode/SylphNet-public",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Config_jo.txt": {
+      "repo": "R3ZARAHIMI/tg-v2ray-configs-every2h",
+      "found": 1798303195,
+      "worked": 1798316941,
+      "alive": 77
+    },
+    "https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Config_jo_Light.txt": {
+      "repo": "R3ZARAHIMI/tg-v2ray-configs-every2h",
+      "found": 1798303195,
+      "worked": 1798316941,
+      "alive": 22
+    },
+    "https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Config_no_cf.txt": {
+      "repo": "R3ZARAHIMI/tg-v2ray-configs-every2h",
+      "found": 1798303195,
+      "worked": 1798316941,
+      "alive": 117
+    },
+    "https://raw.githubusercontent.com/RaminTabriz/V2rayCollector/main/%F0%9F%97%84%EF%B8%8F%20daily_archive/2026-05-10/%F0%9F%93%A6%20all_configs/%F0%9F%94%97%20subscription/%E2%9A%A1%20Hysteria2.txt": {
+      "repo": "RaminTabriz/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/RaminTabriz/V2rayCollector/main/%F0%9F%97%84%EF%B8%8F%20daily_archive/2026-05-10/%F0%9F%93%A6%20all_configs/%F0%9F%94%97%20subscription/%F0%9F%90%B4%20Trojan.txt": {
+      "repo": "RaminTabriz/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/RaminTabriz/V2rayCollector/main/%F0%9F%97%84%EF%B8%8F%20daily_archive/2026-05-10/%F0%9F%93%A6%20all_configs/%F0%9F%94%97%20subscription/%F0%9F%A7%A9%20Tuic.txt": {
+      "repo": "RaminTabriz/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/SeyedZellollahi/V2ray-Collector/main/all_configs.txt": {
+      "repo": "SeyedZellollahi/V2ray-Collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/SeyedZellollahi/V2ray-Collector/main/vless_configs.txt": {
+      "repo": "SeyedZellollahi/V2ray-Collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/SeyedZellollahi/V2ray-Collector/main/vmess_configs.txt": {
+      "repo": "SeyedZellollahi/V2ray-Collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/ae/all.txt": {
+      "repo": "ShatakVPN/ConfigForge-V2Ray",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/all.txt": {
+      "repo": "ShatakVPN/ConfigForge-V2Ray",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/at/all.txt": {
+      "repo": "ShatakVPN/ConfigForge-V2Ray",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/MTProto/all_proxies.txt": {
+      "repo": "SoliSpirit/SolVPN",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub1.txt": {
+      "repo": "SoliSpirit/SolVPN",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Subscriptions/Sub1.txt": {
+      "repo": "SoliSpirit/v2ray-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Subscriptions/Sub2.txt": {
+      "repo": "SoliSpirit/v2ray-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/all_configs.txt": {
+      "repo": "SoliSpirit/v2ray-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/trojan.txt": {
+      "repo": "V2RayRoot/V2RayConfig",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/vless.txt": {
+      "repo": "V2RayRoot/V2RayConfig",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/main/Config/vmess.txt": {
+      "repo": "V2RayRoot/V2RayConfig",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/VPNLK-online/VPNLK.online/main/configs/vmess-sub.txt": {
+      "repo": "VPNLK-online/VPNLK.online",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/VPNLK-online/VPNLK.online/main/configs/vmess.txt": {
+      "repo": "VPNLK-online/VPNLK.online",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/YawStar/Proxy-Hunter/main/configs/proxy_configs_deduplicated.txt": {
+      "repo": "YawStar/Proxy-Hunter",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/1.txt": {
+      "repo": "Z-ikko/ZikkO-Vpn-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/2.txt": {
+      "repo": "Z-ikko/ZikkO-Vpn-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/all.txt": {
+      "repo": "Z-ikko/ZikkO-Vpn-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/aleksandr-miheichev/v2rayN-oldos/oldos/v2rayN/ServiceLib/Sample/clash_mixin_yaml": {
+      "repo": "aleksandr-miheichev/v2rayN-oldos",
+      "found": 1798316941,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/aleksandr-miheichev/v2rayN-oldos/oldos/v2rayN/ServiceLib/Sample/proxy_set_linux_sh": {
+      "repo": "aleksandr-miheichev/v2rayN-oldos",
+      "found": 1798316941,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/aleksandr-miheichev/v2rayN-oldos/oldos/v2rayN/ServiceLib/Sample/proxy_set_osx_sh": {
+      "repo": "aleksandr-miheichev/v2rayN-oldos",
+      "found": 1798316941,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/alirezaghta-cpu/config-boost-bot/main/data/subscription.txt": {
+      "repo": "alirezaghta-cpu/config-boost-bot",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ashah404/V2rayCollector/main/splitted/mixed-0": {
+      "repo": "ashah404/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ashah404/V2rayCollector/main/splitted/mixed-1": {
+      "repo": "ashah404/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ashah404/V2rayCollector/main/subscribe/protocols/reality": {
+      "repo": "ashah404/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ashayesteh86/MahanRouter/main/Install%20on%20ZLT%20X28%20Pro/tzproc": {
+      "repo": "ashayesteh86/MahanRouter",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ashayesteh86/MahanRouter/main/image/overlay/usr/sbin/mahan-install": {
+      "repo": "ashayesteh86/MahanRouter",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt": {
+      "repo": "aviamastersgh/vpn-free-russia",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt": {
+      "repo": "aviamastersgh/vpn-free-russia",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt": {
+      "repo": "aviamastersgh/vpn-free-russia",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/awadak3davra/wayhop/main/internal/keenetic/testdata/running-config-wg.txt": {
+      "repo": "awadak3davra/wayhop",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Sub1.txt": {
+      "repo": "barry-far/V2ray-Config",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Sub2.txt": {
+      "repo": "barry-far/V2ray-Config",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/bobikgogusg-dev/VALTIS/main/server/ru-entry/sshd_config": {
+      "repo": "bobikgogusg-dev/VALTIS",
+      "found": 1798316941,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/cook369/proxy-collect/dist/dist/fxrj/v2ray.txt": {
+      "repo": "cook369/proxy-collect",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/cook369/proxy-collect/dist/dist/xqkxw/v2ray.txt": {
+      "repo": "cook369/proxy-collect",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/cook369/proxy-collect/dist/dist/xz168/v2ray.txt": {
+      "repo": "cook369/proxy-collect",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/elvisl8/sub-collector/main/out/all_links.txt": {
+      "repo": "elvisl8/sub-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/elvisl8/sub-collector/main/out/merged-v2ray-plain.txt": {
+      "repo": "elvisl8/sub-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/elvisl8/sub-collector/main/out/merged-v2ray.txt": {
+      "repo": "elvisl8/sub-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/all/configs.txt": {
+      "repo": "farshid78/Free-v2ray-Configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/fast/configs.txt": {
+      "repo": "farshid78/Free-v2ray-Configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/heavy/configs.txt": {
+      "repo": "farshid78/Free-v2ray-Configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/gfpcom/free-proxy-list/main/sources/trojan.txt": {
+      "repo": "gfpcom/free-proxy-list",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/gfpcom/free-proxy-list/main/sources/vless.txt": {
+      "repo": "gfpcom/free-proxy-list",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/gfpcom/free-proxy-list/main/sources/vmess.txt": {
+      "repo": "gfpcom/free-proxy-list",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/all/configs.txt": {
+      "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/subs/iran_chic.txt": {
+      "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/subs/tg_v2ray_collector.txt": {
+      "repo": "hamedmoradi70701-dotcom/Free-v2ray-Configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/hiddify/hiddify-app/main/test.configs/mahsa": {
+      "repo": "hiddify/hiddify-app",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/hiddify/hiddify-app/main/test.configs/warp": {
+      "repo": "hiddify/hiddify-app",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/hiddify/hiddify-app/main/test.configs/warp2": {
+      "repo": "hiddify/hiddify-app",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/iboxz/free-v2ray-collector/main/main/mix": {
+      "repo": "iboxz/free-v2ray-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/iboxz/free-v2ray-collector/main/main/vless": {
+      "repo": "iboxz/free-v2ray-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/iboxz/free-v2ray-collector/main/main/vmess": {
+      "repo": "iboxz/free-v2ray-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/BLACK_SS%2BAll_RUS_v2rayN.txt": {
+      "repo": "igareck/vpn-configs-for-russia",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/WHITE-CIDR-RU-all-v2rayN.txt": {
+      "repo": "igareck/vpn-configs-for-russia",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/WHITE-SNI-RU-all-v2rayN.txt": {
+      "repo": "igareck/vpn-configs-for-russia",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/easy_proxy_asia.txt": {
+      "repo": "ishalumi/proxy-node-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/easy_proxy_europe.txt": {
+      "repo": "ishalumi/proxy-node-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/easy_proxy_nodes.txt": {
+      "repo": "ishalumi/proxy-node-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/jagger235711/V2rayCollector/main/results/mixed.txt": {
+      "repo": "jagger235711/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/jagger235711/V2rayCollector/main/results/mixed_tested.txt": {
+      "repo": "jagger235711/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/jagger235711/V2rayCollector/main/results/vless.txt": {
+      "repo": "jagger235711/V2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/kasesm/Free-Config/main/all_raw.txt": {
+      "repo": "kasesm/Free-Config",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/kasesm/Free-Config/main/all_sub.txt": {
+      "repo": "kasesm/Free-Config",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/kasesm/Free-Config/main/vless_sub.txt": {
+      "repo": "kasesm/Free-Config",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt": {
+      "repo": "kilib1k/Sabkivpnfree",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/komoterdon/free-sub/main/sub.txt": {
+      "repo": "komoterdon/free-sub",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/vless.txt": {
+      "repo": "kort0881/vpn-vless-configs-russia",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/ru-sni/vless.txt": {
+      "repo": "kort0881/vpn-vless-configs-russia",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/output/vless.txt": {
+      "repo": "kort0881/vpn-vless-configs-russia",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/liMilCo/v2r/main/all_configs.txt": {
+      "repo": "liMilCo/v2r",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/liMilCo/v2r/main/sub/1.txt": {
+      "repo": "liMilCo/v2r",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/liMilCo/v2r/main/sub/2.txt": {
+      "repo": "liMilCo/v2r",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/liketolivefree/kobabi/main/sub": {
+      "repo": "liketolivefree/kobabi",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/liketolivefree/kobabi/main/sub_all.txt": {
+      "repo": "liketolivefree/kobabi",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/lm705/vair/dev/all_alive.txt": {
+      "repo": "lm705/vair",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/lm705/vair/dev/vless_alive.txt": {
+      "repo": "lm705/vair",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mamad2020620206/V2rayCollectorIPClean/main/sub/raw.txt": {
+      "repo": "mamad2020620206/V2rayCollectorIPClean",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mamad2020620206/V2rayCollectorIPClean/main/sub/sub.txt": {
+      "repo": "mamad2020620206/V2rayCollectorIPClean",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/main/sub.txt": {
+      "repo": "miladtahanian/V2RayCFGDumper",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/main/V2Ray-Config-By-EbraSha-All-Type.txt": {
+      "repo": "mirrorrepomagic/free-v2ray-public-list",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/main/mixed-protocol-chunks/EbraSha-Mixed-Config-001.txt": {
+      "repo": "mirrorrepomagic/free-v2ray-public-list",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/main/mixed-protocol-chunks/EbraSha-Mixed-Config-002.txt": {
+      "repo": "mirrorrepomagic/free-v2ray-public-list",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mohamadfg-dev/telegram-v2ray-configs-collector/main/category/Iran.txt": {
+      "repo": "mohamadfg-dev/telegram-v2ray-configs-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mohamadfg-dev/telegram-v2ray-configs-collector/main/category/vless.txt": {
+      "repo": "mohamadfg-dev/telegram-v2ray-configs-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mohamadfg-dev/telegram-v2ray-configs-collector/main/category/vmess.txt": {
+      "repo": "mohamadfg-dev/telegram-v2ray-configs-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mohammadaz2/v2rayConfigsForYou/main/configs.txt": {
+      "repo": "mohammadaz2/v2rayConfigsForYou",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mohammadaz2/v2rayConfigsForYou/main/sub/vless.txt": {
+      "repo": "mohammadaz2/v2rayConfigsForYou",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mohammadaz2/v2rayConfigsForYou/main/sub/vmess.txt": {
+      "repo": "mohammadaz2/v2rayConfigsForYou",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/momimamadrar/Config_v2ray/main/reality.txt": {
+      "repo": "momimamadrar/Config_v2ray",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/momimamadrar/Config_v2ray/main/vless.txt": {
+      "repo": "momimamadrar/Config_v2ray",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/momimamadrar/Config_v2ray/main/vmess.txt": {
+      "repo": "momimamadrar/Config_v2ray",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/apps/v2rayN-Pro-Max/v2rayN/ServiceLib/Sample/clash_mixin_yaml": {
+      "repo": "morpheusadam/v2ray-config",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/all.txt": {
+      "repo": "morpheusadam/v2ray-config",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/iran.txt": {
+      "repo": "morpheusadam/v2ray-config",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mrpaster12/config-proxy-collector/main/sub.txt": {
+      "repo": "mrpaster12/config-proxy-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/mrpaster12/config-proxy-collector/main/sub_raw.txt": {
+      "repo": "mrpaster12/config-proxy-collector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/myominn062-svg/mk-studio-vpn-service/main/mixed-protocol-chunks/MK-Studio-Mixed-Config-001.txt": {
+      "repo": "myominn062-svg/mk-studio-vpn-service",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/myominn062-svg/mk-studio-vpn-service/main/mixed-protocol-chunks/MK-Studio-Mixed-Config-002.txt": {
+      "repo": "myominn062-svg/mk-studio-vpn-service",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/myominn062-svg/mk-studio-vpn-service/main/mixed-protocol-chunks/MK-Studio-Mixed-Config-003.txt": {
+      "repo": "myominn062-svg/mk-studio-vpn-service",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ninjastrikers/nexus-nodes/main/configs/all.txt": {
+      "repo": "ninjastrikers/nexus-nodes",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ninjastrikers/nexus-nodes/main/configs/countries/ad/all.txt": {
+      "repo": "ninjastrikers/nexus-nodes",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ninjastrikers/nexus-nodes/main/configs/countries/ae/all.txt": {
+      "repo": "ninjastrikers/nexus-nodes",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/All_Configs_Sub.txt": {
+      "repo": "nyeinkokoaung404/V2ray-Configs",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Sub1.txt": {
+      "repo": "nyeinkokoaung404/V2ray-Configs",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Sub2.txt": {
+      "repo": "nyeinkokoaung404/V2ray-Configs",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/pctaha501-create/FreeVPN-Subscription-Mirror/main/output/v2ray.txt": {
+      "repo": "pctaha501-create/FreeVPN-Subscription-Mirror",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/penij/v2ray/main/PenVPNAll.txt": {
+      "repo": "penij/v2ray",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/source/config/cn_cidr.txt": {
+      "repo": "pie-with-jam/PulseProxy",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/source/config/hk_cidr.txt": {
+      "repo": "pie-with-jam/PulseProxy",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/source/config/ir_cidr.txt": {
+      "repo": "pie-with-jam/PulseProxy",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/irancell.txt": {
+      "repo": "q31r/Qode-free-v2ray-proxy",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ramin00542/GO_V2rayCollector_V2/main/output/temporary/subscription/protocols/vless.txt": {
+      "repo": "ramin00542/GO_V2rayCollector_V2",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ramin00542/GO_V2rayCollector_V2/main/output/temporary/subscription_all.txt": {
+      "repo": "ramin00542/GO_V2rayCollector_V2",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ramin00542/GO_V2rayCollector_V2/main/output/temporary/telegram/channels/https%3A/t.me/s/configx2ray/vless.txt": {
+      "repo": "ramin00542/GO_V2rayCollector_V2",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all.txt": {
+      "repo": "rekt0ro/ProxyRift",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light.txt": {
+      "repo": "rekt0ro/ProxyRift",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY.txt": {
+      "repo": "roosterkid/openproxylist",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/rzashakeri/v2ray-configs/main/configs/all.txt": {
+      "repo": "rzashakeri/v2ray-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/rzashakeri/v2ray-configs/main/configs/vless.txt": {
+      "repo": "rzashakeri/v2ray-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/rzashakeri/v2ray-configs/main/configs/vmess.txt": {
+      "repo": "rzashakeri/v2ray-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/tcp-andishe.txt": {
+      "repo": "sorenadev-dev/v2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/tcp-shatel.txt": {
+      "repo": "sorenadev-dev/v2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/url-shatel.txt": {
+      "repo": "sorenadev-dev/v2rayCollector",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ssbaxys/v2ray-configs/main/geo-configs.txt": {
+      "repo": "ssbaxys/v2ray-configs",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/20260123/freev2raynode_info.txt": {
+      "repo": "yafeisun/v2raynode",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/20260128/freev2raynode_info.txt": {
+      "repo": "yafeisun/v2raynode",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/v2rayse.txt": {
+      "repo": "yafeisun/v2raynode",
+      "found": 1798275832,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ziaistan-official/v2ray-configs/main/Subscriptions/Sub1.txt": {
+      "repo": "ziaistan-official/v2ray-configs",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ziaistan-official/v2ray-configs/main/Subscriptions/Sub2.txt": {
+      "repo": "ziaistan-official/v2ray-configs",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    },
+    "https://raw.githubusercontent.com/ziaistan-official/v2ray-configs/main/all_configs.txt": {
+      "repo": "ziaistan-official/v2ray-configs",
+      "found": 1798303195,
+      "worked": 0,
+      "alive": 0
+    }
+  },
+  "repos": {
+    "0xAKIRAVX/DNC-VPN": 1798303195,
+    "0xRadikal/Free-v2ray-Configs": 1798275832,
+    "10Dream/sub-mod": 1798275832,
+    "3000S-HTTP/sNSub": 1798275832,
+    "3yed-61/V2rayCollector": 1798275832,
+    "ALIILAPRO/v2rayNG-Config": 1798275832,
+    "ANT1VEN0M/BunkerVPN-Windows": 1798316941,
+    "Adan03ac/ADAN-V2Ray-Free-Pack": 1798275832,
+    "AmirVoid12/Free-Configs": 1798316941,
+    "Andrejewild/bypass-whitelist-vpn": 1798275832,
+    "Andrejewild/happ-v2rayng-configs": 1798275832,
+    "Andrejewild/hiddify-singbox-configs-ru": 1798275832,
+    "Andrejewild/megavpn-russia-official": 1798275832,
+    "Andrejewild/vless-free-keys-russia": 1798275832,
+    "Andrejewild/youtube-discord-vless-2026": 1798275832,
+    "Argh94/V2RayAutoConfig": 1798275832,
+    "AriyanMLZM/github-v2ray-configs": 1798275832,
+    "ArmanAZ44/AZpanel": 1798275832,
+    "Armorys/sub-converter": 1798316941,
+    "Au1rxx/free-vpn-subscriptions": 1798275832,
+    "Aurelian-HL/HL-Panel": 1798275832,
+    "BS1388/SUB-USA": 1798275832,
+    "BlackKillrt/config_for_V2Ray": 1798303195,
+    "CAA-Family/CAA_V2ray": 1798275832,
+    "CNT-Cafe/Public-Configs": 1798275832,
+    "CatEacc/vps-xray-runbook": 1798303195,
+    "CosmoPie/twine": 1798275832,
+    "DemirSe/beam": 1798303195,
+    "EPODONIOSz/ARISTON": 1798275832,
+    "ERGFT/vpn-core": 1798275832,
+    "Egor051/vpnbot": 1798316941,
+    "Firmfox/Proxify": 1798275832,
+    "Freedom-Guard-Builder/Freedom-Finder": 1798303195,
+    "FujitaKinzoku/KalimeraWG": 1798303195,
+    "HenryCooper86/vpn-sync": 1798303195,
+    "ITConnectVPN/ITConnectVPN": 1798275832,
+    "Idolvpn/Automate-V2ray-Config-Collector": 1798275832,
+    "Kurdeus/V2ray-Workflow": 1798275832,
+    "L3aker/LeakRay": 1798303195,
+    "Leadaxe/LxBox": 1798275832,
+    "Leadaxe/singbox-launcher": 1798275832,
+    "Leechuihui/FreeHarbor": 1798275832,
+    "Lzf07123/xrayctl": 1798316941,
+    "MHSanaei/3x-ui": 1798303195,
+    "MahanKenway/Freedom-V2Ray": 1798275832,
+    "Mahdi0024/ProxyCollector": 1798275832,
+    "Makhkets/commy": 1798275832,
+    "MatinGhanbari/v2ray-configs": 1798316941,
+    "MaxFreudDrethe/VCC": 1798275832,
+    "Meh7an/GrouPN": 1798275832,
+    "Mehinator/Derafsh": 1798275832,
+    "MhdiTaheri/V2rayCollector": 1798275832,
+    "MhdiTaheri/V2rayCollector_Py": 1798275832,
+    "Mistgate/mistgate": 1798303195,
+    "Mo7amadd/Best": 1798316941,
+    "MohammadBahemmat/V2ray-Collector": 1798275832,
+    "MohammadBahemmat/npvt-collector": 1798275832,
+    "Mokafela/Config-Finder": 1798275832,
+    "Moore-developers/pax-connect-app": 1798275832,
+    "MrErrorSan/free-v2ray-clash-verge-config": 1798275832,
+    "MustafaBaqer/VestraNet-Nodes": 1798275832,
+    "NekoVPN-kawaiinekos/nekocore": 1798316941,
+    "NotDev83/NotDev-VPN": 1798303195,
+    "PavelLizunov/VPNRouter": 1798303195,
+    "ProblemTheCode/SylphNet-public": 1798275832,
+    "R3ZARAHIMI/tg-v2ray-configs-every2h": 1798303195,
+    "RaminTabriz/V2rayCollector": 1798275832,
+    "Romaxa55/MegaV_Public": 1798275832,
+    "Roskud/Browser-velocity": 1798316941,
+    "SeyedZellollahi/V2ray-Collector": 1798275832,
+    "ShatakVPN/ConfigForge-V2Ray": 1798275832,
+    "SoliSpirit/SolVPN": 1798275832,
+    "SoliSpirit/v2ray-configs": 1798275832,
+    "TheCrowCreature/v2rayExtractor": 1798275832,
+    "TigerVpnGit/TigerVpn-Sup-Free": 1798275832,
+    "TopGeomancerHeal/pubg-new-state": 1798275832,
+    "V2RayRoot/V2RayConfig": 1798275832,
+    "VOID-Anonymity/V.O.I.D-VPN_Bypass": 1798275832,
+    "VPNLK-online/VPNLK.online": 1798275832,
+    "VernaTeam/verna-vpn": 1798275832,
+    "WayhomeZ/v2ray_to_Clash": 1798275832,
+    "YawStar/Proxy-Hunter": 1798275832,
+    "Z-ikko/ZikkO-Vpn-configs": 1798275832,
+    "ZHS82855/narwhal-hy2": 1798303195,
+    "abidsuhaib525-bot/v2rayExtractor": 1798275832,
+    "alariclin/A-Box": 1798275832,
+    "aleksandr-miheichev/v2rayN-oldos": 1798316941,
+    "alicyberrr/NoizVpn-Sub": 1798275832,
+    "alirezaghta-cpu/config-boost-bot": 1798275832,
+    "amirkma/proxykma": 1798275832,
+    "ashah404/V2rayCollector": 1798275832,
+    "ashayesteh86/MahanRouter": 1798275832,
+    "aviamastersgh/vpn-free-russia": 1798275832,
+    "awadak3davra/wayhop": 1798303195,
+    "awsl1414/sing-box-aio": 1798303195,
+    "barry-far/V2ray-Config": 1798275832,
+    "bobikgogusg-dev/VALTIS": 1798316941,
+    "cbusifabcap/daily_free_vpn": 1798275832,
+    "chaishpish/free_server_v2ray": 1798275832,
+    "cook369/proxy-collect": 1798275832,
+    "elvisl8/sub-collector": 1798275832,
+    "essoke/rust-box": 1798303195,
+    "faragate/sub": 1798275832,
+    "farshid78/Free-v2ray-Configs": 1798275832,
+    "freeVpnMan/abc-configs-free-vpn-proxy": 1798275832,
+    "gfpcom/free-proxy-list": 1798275832,
+    "hamedmoradi70701-dotcom/Free-v2ray-Configs": 1798275832,
+    "hiddify/hiddify-app": 1798303195,
+    "iboxz/free-v2ray-collector": 1798275832,
+    "igareck/vpn-configs-for-russia": 1798275832,
+    "ishalumi/proxy-node-collector": 1798275832,
+    "jadrens/calibox-core": 1798303195,
+    "jagger235711/V2rayCollector": 1798275832,
+    "kasesm/Free-Config": 1798275832,
+    "kilib1k/Sabkivpnfree": 1798275832,
+    "komoterdon/free-sub": 1798275832,
+    "kort0881/vpn-vless-configs-russia": 1798303195,
+    "liMilCo/v2r": 1798275832,
+    "liketolivefree/kobabi": 1798275832,
+    "lm705/vair": 1798303195,
+    "mamad2020620206/V2rayCollectorIPClean": 1798275832,
+    "mehdirzfx/v2ray-sub": 1798275832,
+    "miladtahanian/Config-Collector": 1798275832,
+    "miladtahanian/V2RayCFGDumper": 1798275832,
+    "mirrorrepomagic/free-v2ray-public-list": 1798275832,
+    "mohamadfg-dev/telegram-v2ray-configs-collector": 1798275832,
+    "mohammadaz2/v2rayConfigsForYou": 1798303195,
+    "mohammadsdg/v2ray-config-backup": 1798316941,
+    "momimamadrar/Config_v2ray": 1798303195,
+    "morpheusadam/v2ray-config": 1798275832,
+    "mrpaster12/config-proxy-collector": 1798275832,
+    "myominn062-svg/mk-studio-vpn-service": 1798303195,
+    "nikita29a/FreeProxyList": 1798275832,
+    "nikoano/retriever": 1798303195,
+    "ninjastrikers/nexus-nodes": 1798275832,
+    "nyeinkokoaung404/V2ray-Configs": 1798303195,
+    "ofwangzi/of-vpn": 1798316941,
+    "pctaha501-create/FreeVPN-Subscription-Mirror": 1798275832,
+    "penij/v2ray": 1798275832,
+    "pie-with-jam/PulseProxy": 1798275832,
+    "q31r/Qode-free-v2ray-proxy": 1798275832,
+    "qy3108/vless-reality-auto-install": 1798303195,
+    "ramin00542/GO_V2rayCollector_V2": 1798275832,
+    "rekt0ro/ProxyRift": 1798275832,
+    "roosterkid/openproxylist": 1798275832,
+    "roozaneh/v2ray-configs-iran": 1798275832,
+    "rtwo2/FastNodes": 1798275832,
+    "rzashakeri/v2ray-configs": 1798275832,
+    "slavik-fullpower/Xray-split-scheme": 1798303195,
+    "sorenadev-dev/v2rayCollector": 1798275832,
+    "ssbaxys/v2ray-configs": 1798275832,
+    "sunshuaibo/myvpn": 1798275832,
+    "swellwright/swellwright": 1798303195,
+    "tanghu55/tianyao": 1798275832,
+    "tribalRu/os-xray-client": 1798275832,
+    "xCodeOn/Onyx-Panel": 1798275832,
+    "y6tred-ctrl/v2ray-config-checker": 1798275832,
+    "yafeisun/v2raynode": 1798275832,
+    "ziaistan-official/v2ray-configs": 1798303195
+  }
+}
