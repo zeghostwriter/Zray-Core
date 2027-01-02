@@ -1,0 +1,314 @@
+{
+  "channels": {
+    "a1proxy": {
+      "seen": 1798904825,
+      "configs": 10,
+      "last_post": 643
+    },
+    "azadnet": {
+      "seen": 1798848265,
+      "configs": 1,
+      "last_post": 24195
+    },
+    "azarandoozvpn": {
+      "seen": 1798904825,
+      "configs": 8,
+      "last_post": 554
+    },
+    "bestvpn32": {
+      "seen": 1798904825,
+      "configs": 11,
+      "last_post": 60
+    },
+    "bored_vpn": {
+      "seen": 1798904825,
+      "configs": 20,
+      "last_post": 9056
+    },
+    "ciaconfig": {
+      "seen": 1798904825,
+      "configs": 63,
+      "last_post": 21189
+    },
+    "conf0088": {
+      "seen": 1798904825,
+      "configs": 1,
+      "last_post": 1260
+    },
+    "configv2rayng": {
+      "seen": 1798904825,
+      "configs": 435,
+      "last_post": 23309
+    },
+    "configyab_free2": {
+      "seen": 1798904825,
+      "configs": 423,
+      "last_post": 13195
+    },
+    "dailycfg": {
+      "seen": 1798904825,
+      "configs": 145,
+      "last_post": 1154500
+    },
+    "deltakroneckergithub": {
+      "seen": 1798904825,
+      "configs": 26,
+      "last_post": 1565
+    },
+    "farazv2ray": {
+      "seen": 1798904825,
+      "configs": 294,
+      "last_post": 4472
+    },
+    "fear_config": {
+      "seen": 1798904825,
+      "configs": 29,
+      "last_post": 2434
+    },
+    "ffreecoffee": {
+      "seen": 1798904825,
+      "configs": 82,
+      "last_post": 1709
+    },
+    "filter_breaker": {
+      "seen": 1798904825,
+      "configs": 20,
+      "last_post": 1506
+    },
+    "filtershekan_channel": {
+      "seen": 1798904825,
+      "configs": 8,
+      "last_post": 3366
+    },
+    "flyv2ray": {
+      "seen": 1798904825,
+      "configs": 185,
+      "last_post": 16409
+    },
+    "free1_vpn": {
+      "seen": 1798904825,
+      "configs": 350,
+      "last_post": 22213
+    },
+    "freev2rays": {
+      "seen": 1798904825,
+      "configs": 40,
+      "last_post": 113808
+    },
+    "freevpnbazaar": {
+      "seen": 1798904825,
+      "configs": 6,
+      "last_post": 37
+    },
+    "getbreaknet": {
+      "seen": 1798904825,
+      "configs": 1,
+      "last_post": 116
+    },
+    "ghalagyann": {
+      "seen": 1798904825,
+      "configs": 7,
+      "last_post": 21795
+    },
+    "internetazad": {
+      "seen": 1798904825,
+      "configs": 374,
+      "last_post": 389
+    },
+    "iproxychannel": {
+      "seen": 1798904825,
+      "configs": 45,
+      "last_post": 4274
+    },
+    "iranping24": {
+      "seen": 1798904825,
+      "configs": 1,
+      "last_post": 2791
+    },
+    "jusvpn": {
+      "seen": 1798904825,
+      "configs": 2,
+      "last_post": 652
+    },
+    "libersurf": {
+      "seen": 1798904825,
+      "configs": 8,
+      "last_post": 302
+    },
+    "ln2ray": {
+      "seen": 1798904825,
+      "configs": 4,
+      "last_post": 1306
+    },
+    "meoow_vpn": {
+      "seen": 1798904825,
+      "configs": 21,
+      "last_post": 550
+    },
+    "mtproxy22_v2ray": {
+      "seen": 1798904825,
+      "configs": 277,
+      "last_post": 3653
+    },
+    "netfreedom0": {
+      "seen": 1798904825,
+      "configs": 74,
+      "last_post": 1608
+    },
+    "nimatd_com": {
+      "seen": 1798904825,
+      "configs": 10,
+      "last_post": 169
+    },
+    "persianvpnhub": {
+      "seen": 1798904825,
+      "configs": 43,
+      "last_post": 76316
+    },
+    "privatevpns": {
+      "seen": 1798873256,
+      "configs": 34,
+      "last_post": 27280
+    },
+    "proxy_online_net": {
+      "seen": 1798904825,
+      "configs": 38,
+      "last_post": 5892
+    },
+    "proxymelimon": {
+      "seen": 1798904825,
+      "configs": 2,
+      "last_post": 24430
+    },
+    "proxymtprotoir": {
+      "seen": 1798848265,
+      "configs": 2,
+      "last_post": 53976
+    },
+    "proxyvpn11": {
+      "seen": 1798848265,
+      "configs": 2,
+      "last_post": 3915
+    },
+    "radvpne": {
+      "seen": 1798904825,
+      "configs": 260,
+      "last_post": 54337
+    },
+    "savagev2ray": {
+      "seen": 1798904825,
+      "configs": 1,
+      "last_post": 1012
+    },
+    "shadowproxy66": {
+      "seen": 1798904825,
+      "configs": 1,
+      "last_post": 18404
+    },
+    "shh_proxy": {
+      "seen": 1798904825,
+      "configs": 66,
+      "last_post": 11094
+    },
+    "siignalnet": {
+      "seen": 1798904825,
+      "configs": 2,
+      "last_post": 12136
+    },
+    "sinavm": {
+      "seen": 1798904825,
+      "configs": 17,
+      "last_post": 5350
+    },
+    "surfboardv2ray": {
+      "seen": 1798904825,
+      "configs": 90,
+      "last_post": 5029
+    },
+    "teymur_vpn": {
+      "seen": 1798904825,
+      "configs": 9,
+      "last_post": 256
+    },
+    "v2freehub": {
+      "seen": 1798904825,
+      "configs": 11,
+      "last_post": 910
+    },
+    "v2ray1_ng": {
+      "seen": 1798904825,
+      "configs": 126,
+      "last_post": 24109
+    },
+    "v2ray_configs_pool": {
+      "seen": 1798904825,
+      "configs": 88,
+      "last_post": 57
+    },
+    "v2ray_configs_pools": {
+      "seen": 1798904825,
+      "configs": 190,
+      "last_post": 3916
+    },
+    "v2ray_confiig": {
+      "seen": 1798904825,
+      "configs": 248,
+      "last_post": 1463
+    },
+    "v2ray_official": {
+      "seen": 1798873256,
+      "configs": 41,
+      "last_post": 10214
+    },
+    "v2raybaz": {
+      "seen": 1798904825,
+      "configs": 58,
+      "last_post": 62
+    },
+    "v2rayconfing7": {
+      "seen": 1798904825,
+      "configs": 8,
+      "last_post": 2300
+    },
+    "v2rayngvpn": {
+      "seen": 1798904825,
+      "configs": 191,
+      "last_post": 34403
+    },
+    "v2rei": {
+      "seen": 1798904825,
+      "configs": 36,
+      "last_post": 7235
+    },
+    "v2rei2": {
+      "seen": 1798904825,
+      "configs": 6,
+      "last_post": 57506
+    },
+    "vpn_m2s": {
+      "seen": 1798904825,
+      "configs": 90,
+      "last_post": 8379
+    },
+    "vpnmasi": {
+      "seen": 1798904825,
+      "configs": 1,
+      "last_post": 7081
+    },
+    "xoox_vpn": {
+      "seen": 1798904825,
+      "configs": 9,
+      "last_post": 9051
+    },
+    "xsfilterrnet": {
+      "seen": 1798904825,
+      "configs": 6,
+      "last_post": 3738
+    },
+    "zc_panel": {
+      "seen": 1798904825,
+      "configs": 1,
+      "last_post": 227
+    }
+  }
+}
